@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calendario</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.css" rel="stylesheet">
+</head>
+<body>
+  <%- include('../partials/header') %>
+
+  <div id="calendar"></div>
+
+  <h3>Mis notas</h3>
+  <ul>
+    <% notas.forEach(nota => { %>
+      <li>
+        <strong><%= nota.fecha %></strong>: <%= nota.texto %>
+        <a href="/notas/<%= nota.id %>/editar">Editar</a>
+        <form action="/notas/<%= nota.id %>/borrar" method="POST" style="display:inline;">
+          <button type="submit">Borrar</button>
+        </form>
+      </li>
+    <% }) %>
+  </ul>
+
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const calendar = new FullCalendar.Calendar(document.getElementById('calendar'), {
+        initialView: 'dayGridMonth',
+        locale: 'es',
+        dateClick: function(info) {
+          window.location.href = '/notas/nueva?fecha=' + info.dateStr;
+        },
+        events: [
+          <% notas.forEach(nota => { %>
+            {
+              title: '<%= nota.texto.replace(/'/g, "\\'") %>',
+              start: '<%= nota.fecha %>',
+              url: '/notas/<%= nota.id %>/editar'
+            },
+          <% }) %>
+        ]
+      });
+      calendar.render();
+    });
+  </script>
+
+  <%- include('../partials/footer') %>
+</body>
+</html>

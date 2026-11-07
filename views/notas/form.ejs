@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title><%= nota ? 'Editar' : 'Nueva' %> Nota</title></head>
+<body>
+  <%- include('../partials/header') %>
+
+  <h2><%= nota ? 'Editar' : 'Nueva' %> Nota</h2>
+  <form method="POST" action="<%= nota ? '/notas/' + nota.id : '/notas' %>">
+    <label>Fecha:</label>
+    <input type="date" name="fecha" value="<%= nota ? nota.fecha : fecha %>" required>
+    <label>Texto:</label>
+    <textarea name="texto" required><%= nota ? nota.texto : '' %></textarea>
+    <button type="submit">Guardar</button>
+  </form>
+
+  <%- include('../partials/footer') %>
+</body>
+</html>
